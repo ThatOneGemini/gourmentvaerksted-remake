@@ -5,8 +5,8 @@ import { getUser } from "../services/userService";
 
 const router = useRouter();
 
-const name = ref("");
 const email = ref("");
+const password = ref("")
 
   
 
@@ -14,14 +14,14 @@ const login = async () => {
   const user = await getUser();
   
   console.log("Firebase user:", user);
-  console.log("Name entered:", name.value);
   console.log("Email entered:", email.value);
+  console.log("Password entered:", password.value);
 
   if (
-    name.value.trim().toLowerCase() ===
-        user.firstName.trim().toLowerCase() &&
     email.value.trim().toLowerCase() ===
-        user.email.trim().toLowerCase()
+      String(user.email).trim().toLowerCase() &&
+    password.value.trim() ===
+      String(user.password).trim()
   ) {
     sessionStorage.setItem(
       "currentUser",
@@ -30,30 +30,32 @@ const login = async () => {
 
     router.push("/home");
   } else {
-    alert("Forkert navn eller email. Prøv at skrive Navn: Jane og Email: janedoe@gmail.com.");
+    alert("Forkert email eller password. Prøv at skrive Email: janedoe@gmail.com og Password: 1234.");
   }
 };
 </script>
 
 <template>
   <div class="login-view">
-    <h1>SIGN IN</h1>'
+    <h1>SIGN IN</h1>
+
+    <p>Når du logger ind med din e-mail, kan du optjene <strong> loyalitetspoint </strong> for hvert køb.</p>
     
     <div class="login-form">
-      <label for="firstName">Navn</label>
-      <input
-        id="firstName"
-        type="text"
-        v-model="name"
-        placeholder="Jane"
-      />
-
       <label for="email">Email</label>
       <input
         id="email"
-        type="email"
+        type="text"
         v-model="email"
         placeholder="janedoe@gmail.com"
+      />
+
+      <label for="password">Password</label>
+      <input
+        id="password"
+        type="text"
+        v-model="password"
+        placeholder="1234"
       />
 
       <div class="remember-row">
@@ -64,8 +66,21 @@ const login = async () => {
       <button
       class="continue-btn"
       @click="login">
-        Fortsæt
+        Login
       </button>
+    </div>
+
+    <div class="extras">
+      <p>Har du ikke en konto? <strong>Opret en her</strong></p>
+      <hr>
+      <p>Eller fortsæt via account:</p>
+
+      <img
+      src="/images/icons.png"
+      alt="Login options"
+      class="login-icons"
+      />
+
     </div>
   </div>
 </template>

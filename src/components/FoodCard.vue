@@ -34,7 +34,7 @@ function openFood() {
 
         <button 
         class="price-btn"
-        @click.stop="addToCart(food)"> {{  food.price  }},00 kr. </button>
+        @click.stop="addToCart(food)"> {{  food.price  }} kr. </button>
     </div>
         
 </template>

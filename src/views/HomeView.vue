@@ -39,10 +39,23 @@ onMounted( async () => {
 <template>
   <div class="home">
     <header>
-      <h1 v-if="user">
-        Velkommen {{ user?.firstName }}
-      </h1>
+      <div class="logo-and-profile">
+        <img 
+          src= "/images/logo.png"
+          alt= "logo"
+          class= "logo-icon"
+        />
 
+        <img 
+          src= "/images/profile.png"
+          alt= "profile picture"
+          class= "profile"
+        />
+      </div>
+
+      <h1 v-if="user">
+        Velkommen, {{ user?.firstName }} {{user.lastName}}
+      </h1>
     </header>
 
     <section class="categories">

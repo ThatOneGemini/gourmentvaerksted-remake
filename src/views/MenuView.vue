@@ -3,6 +3,8 @@ import { onMounted, computed } from 'vue';
 import { useRoute } from 'vue-router';
 
 import { useMenu } from '../composables/useMenu.js';
+import CategoryCard from '../components/CategoryCard.vue';
+import { useCategories } from '../components/useCategories.js';
 
 import SearchBar from '../components/SearchBar.vue';
 import FoodCard from '../components/FoodCard.vue';
@@ -12,10 +14,28 @@ import CartBar from '../components/CartBar.vue';
 
 const route = useRoute();
 
+const selectedCategory = computed(() => {
+  return categories.value.find(
+    category => Number(category.id) === Number(route.params.category)
+  ) ?? null;
+});
+
+const { categories, loadCategories } = useCategories();
+
+function goToMenu(category) {
+  router.push({
+    name: 'menu',
+    params: {
+      category: category.id
+    }
+  });
+}
+
 const { foods, loadFoods } = useMenu();
 
-onMounted(() => {
-    loadFoods();
+onMounted(async() => {
+    await loadCategories();
+    await loadFoods();
 });
 
 setTimeout(() => {
@@ -38,6 +58,18 @@ const filteredFoods = computed(() => {
         <BackButton />
     
         <h2>Wok Pot Thai</h2>
+
+        <section class="categories">
+            <CategoryCard 
+            
+            v-for="category in categories"
+            :key="category.id"
+            :category="category"
+            :selected="selectedCategory?.id === category.id"
+            @select="goToMenu($event)"
+
+            />
+        </section>
     </div>
 
     <div class="menu">

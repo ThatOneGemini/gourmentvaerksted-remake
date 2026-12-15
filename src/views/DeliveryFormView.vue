@@ -32,14 +32,13 @@ const selectedMethod = ref('takeaway');
         </div>
 
         <div class="opening-hours">
-            <span>Address:</span>
-            <span>Overgade 59A, 5000 Odense C</span>
-
             <span>Åbningstider:</span>
             <span>Onsdag - Søndag</span>
 
             <span>Tidspunkter:</span>
             <span>15:00 - 21:30</span>
+
+            <span>Overgade 59A, 5000 Odense C</span>
         </div>
 
         <TakeawayForm

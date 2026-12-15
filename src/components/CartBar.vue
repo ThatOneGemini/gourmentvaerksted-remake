@@ -23,7 +23,7 @@ function goToCart() {
         v-if="cart.length"
         class="cart-bar"
         @click="goToCart">
-        <span> Checkout</span>
-        <span> {{ totalPrice }},00 kr.</span>
+        <span> Gå til betaling </span>
+        <span> {{ totalPrice }} kr.</span>
     </button>
 </template>
