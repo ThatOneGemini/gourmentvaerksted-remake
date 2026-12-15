@@ -53,8 +53,11 @@ onMounted( async () => {
         />
       </div>
 
-      <h1 v-if="user">
-        Velkommen, {{ user?.firstName }} {{user.lastName}}
+      <h1 v-if="user" class="welcoming">
+        Velkommen,
+        <span class="user-name">
+          {{ user?.firstName }} {{ user?.lastName }}
+        </span>
       </h1>
     </header>
 

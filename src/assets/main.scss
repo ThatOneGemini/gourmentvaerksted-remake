@@ -212,6 +212,19 @@ body {
     padding-top: 30px;
     padding-left: 15px;
     padding-right: 15px;
+
+    margin-bottom: 30px;
+}
+
+//heading 1//
+.welcoming {
+    font-size: 28px;
+    font-weight: 700;
+    padding: 0 30px;
+
+    .user-name{
+        color: var(--border-color);
+    }
 }
 
 .logo-icon {
@@ -314,10 +327,7 @@ body {
     scrollbar-width: none;
 }
 //fixing heading 1//
-h1 {
-    padding-top: 30px; 
-    padding-left: 17px; 
-}
+
 
 h2 {
     width: 100%; 
@@ -371,7 +381,7 @@ p{
     position: relative;
 
     h2 {
-        padding-top: 60px;
+        padding-top: 80px;
         padding-left: 30px;
     }
 }
@@ -557,6 +567,7 @@ p{
     position: relative;
 
     h1 {
+        margin-top: 60px;
         margin-bottom: 24px; 
 
         font-size: 30px; 
@@ -571,6 +582,8 @@ p{
         font-weight: 700;
     }
 }
+
+
 
 .delivery-tabs {
     display: flex;
@@ -608,6 +621,30 @@ p{
     margin-bottom: 30px;
 
     font-weight: 600;
+
+    .address {
+        grid-column: 1 / -1;
+
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+
+        color: var(--primary-color);
+        text-decoration: none;
+
+        overflow-wrap: break-word;
+
+        cursor: pointer;
+
+        &:active {
+            color: var(--primary-btn-hover);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 3px;
+        }
+    }
 }
 
 .dp__main{

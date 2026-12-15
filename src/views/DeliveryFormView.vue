@@ -38,7 +38,12 @@ const selectedMethod = ref('takeaway');
             <span>Tidspunkter:</span>
             <span>15:00 - 21:30</span>
 
-            <span>Overgade 59A, 5000 Odense C</span>
+            <a class= "address"
+            href= "https://www.google.com/maps/place/Gourmet+Workshop/@55.3980239,10.3935622,617m/data=!3m2!1e3!4b1!4m6!3m5!1s0x464d2110b1b7ddab:0xc6049addfba9db82!8m2!3d55.3980209!4d10.3961371!16s%2Fg%2F11tgd5fg0c?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D"
+            target= "_blank"
+            rel="noopener noreferrer">
+            Overgade 59A, 5000 Odense C
+            </a>
         </div>
 
         <TakeawayForm
