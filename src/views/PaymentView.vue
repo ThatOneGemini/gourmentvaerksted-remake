@@ -12,6 +12,37 @@ const firstName = ref("");
 const lastName = ref("");
 const phone = ref("");
 
+const cardNumber = ref("");
+const expiryDate = ref("");
+const cvc = ref("");
+
+// Card number: Only allow 16 digits and removes anything that isn't number ".replace(/\D/g, "")"
+const formatCardNumber = () => {
+  cardNumber.value = cardNumber.value
+    .replace(/\D/g, "")
+    .slice(0, 16);
+};
+
+// Expiry date: Automatically format MM/YY
+const formatExpiryDate = () => {
+  let value = expiryDate.value
+    .replace(/\D/g, "")
+    .slice(0, 4);
+
+  if (value.length > 2) {
+    value = value.slice(0, 2) + "/" + value.slice(2);
+  }
+
+  expiryDate.value = value;
+};
+
+// CVC: Only allow 3 digits
+const formatCVC = () => {
+  cvc.value = cvc.value
+    .replace(/\D/g, "")
+    .slice(0, 3);
+};
+
 const user = JSON.parse(
   sessionStorage.getItem("currentUser")
 );
@@ -22,13 +53,25 @@ if (user) {
   phone.value = user.phone;
 }
 
-const cardNumber = ref("");
-const expiryDate = ref("");
-const cvc = ref("");
-
 const showSuccessModal = ref(false);
 
+// Retrieve selected pickup information
+const pickupInfo = JSON.parse(
+  sessionStorage.getItem("pickupInfo") || "null"
+);
 
+// Format the selected pickup date
+const formattedPickupDate = computed(() => {
+  if (!pickupInfo?.date) return "";
+
+  const date = new Date(pickupInfo.date);
+
+  return new Intl.DateTimeFormat("da-DK", {
+    weekday: "long",
+    day: "numeric",
+    month: "long"
+  }).format(date);
+});
 
 const backToMenu = () => {
   router.push("/home");
@@ -51,9 +94,6 @@ const submitPayment = () => {
     firstName: firstName.value,
     lastName: lastName.value,
     phone: phone.value,
-    cardNumber: cardNumber.value,
-    expiryDate: expiryDate.value,
-    cvc: cvc.value,
   });
 
     showSuccessModal.value = true;
@@ -116,6 +156,10 @@ const submitPayment = () => {
     <input
       type="text"
       v-model="cardNumber"
+      @input="formatCardNumber"
+      inputmode="numeric"
+      autocomplete="cc-number"
+      maxlength="16"
       placeholder="1234 5678 9012 3456"
     />
 
@@ -126,6 +170,10 @@ const submitPayment = () => {
         <input
           type="text"
           v-model="expiryDate"
+          @input="formatExpiryDate"
+          inputmode="numeric"
+          autocomplete="cc-exp"
+          maxlength="5"
           placeholder="MM/YY"
         />
       </div>
@@ -135,6 +183,10 @@ const submitPayment = () => {
         <input
           type="text"
           v-model="cvc"
+          @input="formatCVC"
+          inputmode="numeric"
+          autocomplete="cc-csc"
+          maxlength="3"
           placeholder="123"
         />
       </div>
@@ -161,8 +213,12 @@ const submitPayment = () => {
     <div class="pickup-box">
       <p>Din mad vil være klar til afhentning:</p>
 
-      <strong>
-        19. Torsdag kl. 16.30
+      <strong v-if= "pickupInfo?.date && pickupInfo.time">
+        {{ formattedPickupDate }} kl. {{ pickupInfo.time }}
+      </strong>
+
+      <strong v-else>
+        afhentningstidspunkt ikke valgt
       </strong>
     </div>
 

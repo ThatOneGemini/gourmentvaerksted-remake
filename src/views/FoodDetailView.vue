@@ -21,10 +21,13 @@ onMounted( async () => {
     );
 
     if (snapshot.exists()) {
-        food.value = snapshot.val();
+        food.value = {
+            ... snapshot.val(),
+            id: foodId
+        };
     }
 
-    console.log(route.params.id);
+    console.log("Food loaded:", food.value);
 });
 
 const quantity = ref(1);
@@ -40,11 +43,9 @@ const decrease = () => {
 };
 
 const addAndReturnToMenu = () => {
-    console.log("adding:", food.value); //temporarily//
+    if (!food.value) return;
 
-    addToCart(food.value);
-
-    console.log("added to cart"); //temporarily//
+    addToCart(food.value, quantity.value);
 
     router.push('/menu/2');
 };
@@ -65,14 +66,10 @@ const addAndReturnToMenu = () => {
 
         <p class="food-description">{{ food.description }}</p>
 
-        <h2 class="food-price"> {{ food.price }},00 kr</h2>
-
         <!--button @click="addToCart(food)">Add to Cart</button-->
-   
-
         <div class="action-bar ">
 
-            <button class="add-cart-btn" @click="addAndReturnToMenu(food)">
+            <button class="add-cart-btn" @click="addAndReturnToMenu">
                 Tilføj {{ food.price * quantity }},00 kr.
             </button>
 

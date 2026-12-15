@@ -75,7 +75,7 @@ onMounted( async () => {
 
     <section class="food-items">
 
-      <h3>Sidste bestilling</h3>
+      <h3>Restaurantforslag</h3>
 
       <div class="food-row">
         <FoodCard 

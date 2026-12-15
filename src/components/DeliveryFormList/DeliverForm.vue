@@ -18,14 +18,24 @@ const goToPayment = () => {
     <div class="city-row">
       <div>
         <label>By</label>
-        <input placeholder="By" />
+        <input 
+        value = "Odense C"
+        readonly
+        />
       </div>
 
       <div>
         <label>Post nr.</label>
-        <input placeholder="Postnummer" />
+        <input 
+        value = "5000"
+        readonly
+        />
       </div>
     </div>
+
+    <p class="delivery-info">
+      Vi leverer kun i Odense C.
+    </p>
 
     <div class="save-address">
       <label>Gem adressen</label>

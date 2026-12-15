@@ -4,7 +4,7 @@ const cart = ref ([]);
 
 export function useCart() {
 
-    const addToCart = (food) => {
+    const addToCart = (food, quantity = 1) => {
 
         console.log("Food received:", food); //temporarily//
         
@@ -13,11 +13,11 @@ export function useCart() {
         );
 
         if (existing) {
-            existing.quantity++;
+            existing.quantity += quantity;
         } else {
             cart.value.push({
                 ...food,
-                quantity: 1
+                quantity: quantity
             });
 
             console.log("Cart now:", cart.value); //temporarily//

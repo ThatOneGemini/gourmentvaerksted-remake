@@ -525,12 +525,14 @@ p{
     width: 40px;
     height: 40px;
     border: none;
-    border-radius: 50%;
+    border-radius: 10px;
 
     background: var(--secondary-btn);
     color: var(--text-color);
 
     font-size: 25px;
+    font-display: center;
+    font-weight: 600;
     cursor: pointer;
 }
 
@@ -760,6 +762,12 @@ p{
     input {
         flex: 1;
     }
+}
+
+.delivery-info {
+    text-align: center;
+    
+    font-style: italic;
 }
 
 .save-address {
