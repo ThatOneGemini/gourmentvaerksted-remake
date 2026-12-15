@@ -1,5 +1,15 @@
 {
   "projects": {
     "default": "gourmentvaerksted"
-  }
+  },
+  "targets": {
+    "gourmentvaerksted": {
+      "hosting": {
+        "remake": [
+          "gourmentvaerksted-remake"
+        ]
+      }
+    }
+  },
+  "etags": {}
 }

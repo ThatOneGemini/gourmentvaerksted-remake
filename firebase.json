@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "target": "remake",
     "public": "dist",
     "ignore": [
       "firebase.json",
