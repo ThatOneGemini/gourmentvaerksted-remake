@@ -784,7 +784,7 @@ p{
     flex-direction: column;
 
     position: relative;
-    padding: 20px 10px;
+    padding: 20px 30px;
     gap: 12px;
 
     h2{
@@ -817,7 +817,7 @@ p{
     justify-content: space-between;
     align-items: center;
 
-    margin: 20px 0 30px;
+    margin: 0 0 30px;
 }
 
 .order-info {
@@ -877,7 +877,8 @@ p{
 .payment-view input {
   padding: 10px;
   border-radius: 8px;
-  border: 1px solid var(--background-color3);
+  border: 1px solid var(--background-color2);
+  border-color: var(--background-color3);
 }
 
 .pay-btn{
