@@ -4,6 +4,8 @@ const cart = ref ([]);
 
 export function useCart() {
 
+    //When a costumer press one of the food items, it would default to 1
+
     const addToCart = (food, quantity = 1) => {
 
         console.log("Food received:", food); //temporarily//

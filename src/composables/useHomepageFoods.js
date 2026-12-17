@@ -5,6 +5,8 @@ import { ref as dbRef, get } from "firebase/database";
 export function useHomepageFoods() {
     const recentBought = ref ([]);
     const popularDishes = ref ([]);
+
+    //Shows the items that are called recentBought and popularDishes in the firebase database
     
     const loadRecentBought = async () => {
 

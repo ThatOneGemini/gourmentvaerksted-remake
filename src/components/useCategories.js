@@ -8,6 +8,8 @@ import {
 
 const categories = ref([]);
 
+//It loads the categories from the firebase while connecting to the 
+
 export function useCategories() {
 
     const loadCategories = () => {
